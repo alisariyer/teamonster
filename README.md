@@ -1,3 +1,5 @@
+<img src="./docs/images/teamonster-banner.png" alt="Teamonster - Random Team Generator" width="100%">
+
 # Teamonster
 
 *One list. Endless teams.*
