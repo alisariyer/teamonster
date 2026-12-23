@@ -12,92 +12,78 @@
 <body>
 
   <header class="site-header">
-
     <div class="container">
-
       <a href="./" class="brand">Teamonster</a>
-      <a href="https://github.com/" class="github-link" target="_blank" rel="noopener noreferrer">GitHub</a>
-
+      <a href="https://github.com/alisariyer/teamonster" class="github-link" target="_blank"
+        rel="noopener noreferrer">GitHub</a>
     </div>
-
   </header>
 
   <main class="main-content">
-
     <section class="intro">
-
       <div class="container">
         <h1 class="intro-title">Random Team Generator</h1>
         <p class="intro-description">One list. Endless teams.</p>
       </div>
-
     </section>
 
     <div class="container">
-
       <div class="workspace">
-
         <section class="participants panel">
-
-          <h2 class="panel-title">Participants</h2>
+          <div class="panel-header">
+            <h2 class="panel-title">Participants</h2>
+            <output id="participant-count" class="participant-count" for="participant-names">0 names</output>
+          </div>
 
           <form id="team-form" class="team-form">
-
             <div class="form-group">
-
               <label for="participant-names">
                 Participant names
               </label>
-
-              <textarea name="participantNames" id="participant-names" rows="8" placeholder="Enter one name per line"
-                required></textarea>
-
+              <p id="participant-hint" class="form-hint">Enter one name per line.</p>
+              <textarea name="participantNames" id="participant-names" rows="8" placeholder="Alex&#10;Emma&#10;Lucas"
+                aria-describedby="participant-hint" required></textarea>
             </div>
 
             <div class="form-group">
-
               <label for="team-count">Number of teams</label>
-
               <input type="number" id="team-count" name="teamCount" min="2" value="2" step="1" required>
-
             </div>
 
             <div class="form-group checkbox-group">
-
               <input type="checkbox" id="remove-duplicates" name="removeDuplicates">
-
               <label for="remove-duplicates">Remove duplicate names</label>
             </div>
 
             <button type="submit" id="generate-teams" class="btn btn-primary">Generate teams</button>
-
           </form>
-
         </section>
 
         <section class="teams panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Teams</h2>
+            <button type="button" id="shuffle-again" class="btn btn-secondary" disabled>Shuffle again</button>
+          </div>
 
-          <h2 class="panel-title">Teams</h2>
-
-          <button type="button" id="shuffle-again" class="btn btn-secondary" disabled>Shuffle again</button>
+          <p id="team-status" class="team-status" aria-live="polite"></p>
 
           <div id="team-results" class="team-results">
-
             <p class="empty-state">Your teams will appear here.</p>
-
           </div>
 
           <button type="button" id="copy-results" class="btn btn-secondary" disabled>Copy results</button>
-
         </section>
-
       </div>
-
     </div>
-
   </main>
 
-  <footer class="site-footer"></footer>
+  <footer class="site-footer">
+    <div class="container">
+      <small class="copyright">&copy; 2026 Teamonster</small>
+
+      <p class="technology-info">Built with HTML, CSS and JavaScript.</p>
+    </div>
+  </footer>
 </body>
 
 </html>
