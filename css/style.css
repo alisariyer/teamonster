@@ -118,6 +118,10 @@ body {
   border-bottom: 1px solid var(--color-border);
 }
 
+.site-header > .container {
+  display: flex;
+}
+
 .brand,
 .panel-title {
   color: var(--color-text);
@@ -162,6 +166,7 @@ body {
 }
 
 .panel-header {
+  display: flex;
   margin-bottom: var(--space-6);
 }
 
@@ -174,8 +179,17 @@ body {
   border-radius: var(--radius-full);
 }
 
+.team-form {
+  display: flex;
+  flex-direction: column;
+}
+
 .form-group {
   margin-bottom: var(--space-5);
+}
+
+.checkbox-group {
+  display: flex;
 }
 
 .form-hint {
@@ -185,6 +199,10 @@ body {
 .site-footer {
   padding-block: var(--space-6);
   border-top: 1px solid var(--color-border);
+}
+
+.site-footer > .container {
+  display: flex;
 }
 
 .form-hint,
