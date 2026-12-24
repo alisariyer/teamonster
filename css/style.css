@@ -159,7 +159,10 @@ body {
 }
 
 .workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   margin-bottom: var(--space-12);
+  gap: var(--space-6);
 }
 
 .panel {
