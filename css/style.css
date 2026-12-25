@@ -190,6 +190,11 @@ body {
   border-radius: var(--radius-full);
 }
 
+.teams {
+  display: flex;
+  flex-direction: column;
+}
+
 .teams > .panel-header {
   justify-content: space-between;
 }
@@ -296,7 +301,9 @@ label {
 }
 
 .team-results {
+  flex-grow: 1;
   min-height: 12rem;
+  margin-bottom: var(--space-4);
 }
 
 /* ================================
