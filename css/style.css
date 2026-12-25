@@ -229,6 +229,19 @@ body {
   column-gap: var(--space-2);
 }
 
+.checkbox-group input[type="checkbox"] {
+  width: var(--space-5);
+  height: var(--space-5);
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+}
+
+.checkbox-group input[type="checkbox"],
+.checkbox-group label {
+  cursor: pointer;
+}
+
 .site-footer {
   padding-block: var(--space-6);
   border-top: 1px solid var(--color-border);
