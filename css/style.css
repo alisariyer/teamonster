@@ -199,18 +199,34 @@ body {
   flex-direction: column;
 }
 
+.team-form textarea,
+.team-form input[type="number"] {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--color-text-muted);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+}
+
+.team-form textarea {
+  resize: vertical;
+}
+
 .form-group {
   margin-bottom: var(--space-5);
+}
+
+.form-group:not(.checkbox-group) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .checkbox-group {
   display: flex;
   align-items: center;
   column-gap: var(--space-2);
-}
-
-.form-hint {
-  margin-block: var(--space-2);
 }
 
 .site-footer {
