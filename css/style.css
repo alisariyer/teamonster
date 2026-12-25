@@ -260,8 +260,39 @@ label {
 }
 
 .btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
+
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border-color: currentColor;
+}
+
+.btn:disabled {
+  background-color: var(--color-background);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+  cursor: not-allowed;
 }
 
 .team-results {
