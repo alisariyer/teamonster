@@ -30,7 +30,13 @@ textarea {
 
   --color-primary: #084cff;
   --color-primary-hover: #003ddb;
+  --color-primary-active: #0033b3;
   --color-secondary: #8054e8;
+
+  /* Interactive surfaces */
+
+  --color-primary-subtle: #eff4ff;
+  --color-primary-subtle-active: #dbe7ff;
 
   /* Surface colors */
 
@@ -287,10 +293,26 @@ label {
   color: var(--color-surface);
 }
 
+.btn-primary:not(:disabled):hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-primary:not(:disabled):active {
+  background-color: var(--color-primary-active);
+}
+
 .btn-secondary {
   background-color: var(--color-surface);
   color: var(--color-primary);
   border-color: currentColor;
+}
+
+.btn-secondary:not(:disabled):hover {
+  background-color: var(--color-primary-subtle);
+}
+
+.btn-secondary:not(:disabled):active {
+  background-color: var(--color-primary-subtle-active);
 }
 
 .btn:disabled {
