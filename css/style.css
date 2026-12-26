@@ -224,6 +224,11 @@ body {
   resize: vertical;
 }
 
+.team-form textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
 .form-group {
   margin-bottom: var(--space-5);
 }
@@ -232,6 +237,10 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+
+.form-group:focus-within > label {
+  color: var(--color-primary);
 }
 
 .checkbox-group {
@@ -320,6 +329,14 @@ label {
   color: var(--color-text-muted);
   border-color: var(--color-border);
   cursor: not-allowed;
+}
+
+a:focus-visible,
+.btn:focus-visible,
+.team-form input:focus-visible,
+.team-form textarea:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
 }
 
 .team-results {
