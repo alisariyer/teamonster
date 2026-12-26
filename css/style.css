@@ -277,6 +277,7 @@ body {
 
 label {
   font-weight: var(--font-weight-medium);
+  transition: color 180ms ease-out;
 }
 
 .btn {
@@ -295,6 +296,8 @@ label {
   font-weight: var(--font-weight-semibold);
 
   cursor: pointer;
+
+  transition: background-color 180ms ease-out;
 }
 
 .btn-primary {
