@@ -21,3 +21,47 @@ const teamResults = document.getElementById("team-results");
 const teamStatus = document.getElementById("team-status");
 
 const copyResults = document.getElementById("copy-results");
+
+/* ================================
+   02. FUNCTIONS
+   ================================ */
+
+function getParticipants(rawText) {
+  const lines = rawText.split("\n");
+
+  const trimmedNames = lines.map(function (line) {
+    return line.trim();
+  });
+
+  const participants = trimmedNames.filter(function (name) {
+    return name.length !== 0;
+  });
+
+  return participants;
+}
+
+function updateParticipantCount() {
+  const participants = getParticipants(participantNames.value);
+
+  const count = participants.length;
+
+  const label = count === 1 ? "name" : "names";
+
+  participantCount.textContent = `${count} ${label}`;
+}
+
+/* ================================
+   03. EVENT LISTENERS
+   ================================ */
+
+teamForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+});
+
+participantNames.addEventListener("input", updateParticipantCount);
+
+/* ================================
+   04. INITIALIZATION
+   ================================ */
+
+updateParticipantCount();
