@@ -40,8 +40,18 @@ function getParticipants(rawText) {
   return participants;
 }
 
-function updateParticipantCount() {
+function getCurrentParticipants() {
   const participants = getParticipants(participantNames.value);
+
+  if (!removeDuplicates.checked) {
+    return participants;
+  }
+
+  return Array.from(new Set(participants));
+}
+
+function updateParticipantCount() {
+  const participants = getCurrentParticipants();
 
   const count = participants.length;
 
@@ -59,6 +69,8 @@ teamForm.addEventListener("submit", function (event) {
 });
 
 participantNames.addEventListener("input", updateParticipantCount);
+
+removeDuplicates.addEventListener("change", updateParticipantCount);
 
 /* ================================
    04. INITIALIZATION
