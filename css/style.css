@@ -297,7 +297,9 @@ label {
 
   cursor: pointer;
 
-  transition: background-color 180ms ease-out, transform 100ms ease-out;
+  transition:
+    background-color 180ms ease-out,
+    transform 100ms ease-out;
 }
 
 .btn:not(:disabled):active {
@@ -364,16 +366,39 @@ a:focus-visible,
 }
 
 /* ================================
-    04. ACCESSIBILITY 
+    04. RESPONSIVE DESIGN 
    ================================*/
 
-   @media (prefers-reduced-motion: reduce) {
-    .btn,
-    label {
-      transition: none;
-    }
+@media (max-width: 600px) {
+  .intro {
+    padding-block: var(--space-8);
+  }
 
-    .btn:not(:disabled):active {
-      transform: none;
-    }
-   }
+  .workspace {
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  .panel {
+    padding: var(--space-4);
+  }
+
+  .panel-title {
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* ================================
+    05. ACCESSIBILITY 
+   ================================*/
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  label {
+    transition: none;
+  }
+
+  .btn:not(:disabled):active {
+    transform: none;
+  }
+}
