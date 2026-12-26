@@ -297,7 +297,11 @@ label {
 
   cursor: pointer;
 
-  transition: background-color 180ms ease-out;
+  transition: background-color 180ms ease-out, transform 100ms ease-out;
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(2px);
 }
 
 .btn-primary {
@@ -358,3 +362,18 @@ a:focus-visible,
   margin-inline: auto;
   padding-inline: var(--container-padding);
 }
+
+/* ================================
+    04. ACCESSIBILITY 
+   ================================*/
+
+   @media (prefers-reduced-motion: reduce) {
+    .btn,
+    label {
+      transition: none;
+    }
+
+    .btn:not(:disabled):active {
+      transform: none;
+    }
+   }
