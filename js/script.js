@@ -60,17 +60,60 @@ function updateParticipantCount() {
   participantCount.textContent = `${count} ${label}`;
 }
 
+function getValidationError(total, teams) {
+  if (total < 2) {
+    return "Enter at least two names!";
+  }
+
+  if (!Number.isInteger(teams)) {
+    return "Enter a whole number!";
+  }
+
+  if (teams < 2) {
+    return "Choose at least two teams!";
+  }
+
+  if (teams > total) {
+    return "Too many teams for this list!";
+  }
+
+  return null;
+}
+
+function showStatus(message = "", isError = false) {
+  teamStatus.classList.toggle("is-error", isError);
+
+  teamStatus.textContent = message;
+}
+
 /* ================================
    03. EVENT LISTENERS
    ================================ */
 
 teamForm.addEventListener("submit", function (event) {
   event.preventDefault();
+
+  const participants = getCurrentParticipants();
+
+  const teams = teamCount.valueAsNumber;
+
+  const error = getValidationError(participants.length, teams);
+
+  if (error !== null) {
+    showStatus(error, true);
+    return;
+  }
+
+  showStatus("Ready to create teams.");
 });
 
 participantNames.addEventListener("input", updateParticipantCount);
 
 removeDuplicates.addEventListener("change", updateParticipantCount);
+
+teamForm.addEventListener("input", function () {
+  showStatus();
+});
 
 /* ================================
    04. INITIALIZATION

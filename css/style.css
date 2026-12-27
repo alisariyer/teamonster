@@ -349,6 +349,15 @@ a:focus-visible,
   outline-offset: 3px;
 }
 
+.team-status:not(:empty) {
+  margin-top: var(--space-3);
+  color: var(--color-success);
+}
+
+.team-status.is-error {
+  color: var(--color-error);
+}
+
 .team-results {
   flex-grow: 1;
   min-height: 12rem;
