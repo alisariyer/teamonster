@@ -6,30 +6,32 @@
 
 Teamonster is a random team generator in development for classrooms, workshops and game nights. The goal is to turn a list of names into teams whose sizes differ by at most one.
 
-**v0.2.0 · Interface preview**
+**v0.3.0 · Participant form preview**
 
-You can enter names, choose a team count and try the form on different screen sizes. The counter, duplicate removal and team generation are still in development. Shuffle again and Copy results remain disabled.
+The form counts names as you type, skips blank lines and trims whitespace around each name. Enable **Remove duplicate names** to count identical names once. Matching is case-sensitive, so John and john remain separate. The original text stays intact.
 
-## Try the interface
+**Generate teams** checks the list and team count. A valid form displays “Ready to create teams.” Team assignment, reshuffling and copying are still in development.
+
+## Try it locally
 
 Open `index.html` in a browser. No installation or build step is required.
 
-1. Enter a few fictional names, one per line.
-2. Use Tab to move through the form and Space to toggle the checkbox.
-3. Narrow the browser window to see the results panel move below the form.
+1. Enter John, David and Meryem on separate lines. The counter shows 3 names.
+2. Choose 3 teams and submit. The form confirms that the list is ready.
+3. Enable duplicate removal. The counter drops to 2 names and the message clears.
+4. Submit again. The form reports that there are too many teams.
+5. Choose 2 teams and submit to see the ready message again.
 
 ## Roadmap
 
-- [x] Build the participant form and results area with semantic HTML.
-- [x] Adapt the layout to small screens with CSS Grid and Flexbox.
-- [x] Add visible keyboard focus and respect reduced motion preferences.
-- [ ] Count names as the user types and flag duplicates.
-- [ ] Remove duplicate names when requested.
+- [x] Build a responsive form with visible keyboard focus and reduced motion support.
+- [x] Count participants and optionally remove exact duplicates.
+- [x] Validate the form and display feedback next to the submit button.
 - [ ] Shuffle participants and distribute them evenly.
-- [ ] Copy results and test the main user flows.
+- [ ] Reshuffle teams and copy results.
 
 ## Built with
 
-HTML and CSS. The next milestone introduces vanilla JavaScript for team generation.
+HTML, CSS and vanilla JavaScript.
 
 See the [changelog](CHANGELOG.md) for the release history.

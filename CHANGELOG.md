@@ -4,6 +4,23 @@ All notable changes to Teamonster will be documented here.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-27
+
+### Added
+
+- Live participant count with singular and plural labels.
+- Whitespace trimming, blank line removal and optional case-sensitive duplicate removal.
+- Validation for at least two participants and a whole number of teams between two and the participant count.
+- Inline feedback in a polite live region that clears when the form is edited.
+
+### Changed
+
+- Moved the status message below the submit button so it stays near the form on small screens.
+
+### Notes
+
+- Submitting the form checks the inputs. Team generation is planned for a later release.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added
