@@ -108,6 +108,20 @@ function shuffleParticipants(participants) {
   return copy;
 }
 
+function distributeParticipants(participants, teamCount) {
+  const teams = [];
+
+  for (let i = 0; i < teamCount; i++) {
+    teams.push([]);
+  }
+
+  for (let i = 0; i < participants.length; i++) {
+    teams[i % teamCount].push(participants[i]);
+  }
+
+  return teams;
+}
+
 /* ================================
    03. EVENT LISTENERS
    ================================ */
