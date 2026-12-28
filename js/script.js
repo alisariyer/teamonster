@@ -86,6 +86,28 @@ function showStatus(message = "", isError = false) {
   teamStatus.textContent = message;
 }
 
+function getRandomIndex(length) {
+  if (length === 0) return null;
+
+  return Math.floor(Math.random() * length);
+}
+
+function shuffleParticipants(participants) {
+  const copy = [...participants];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+
+    const j = getRandomIndex(i + 1);
+
+    const temp = copy[j];
+    copy[j] = copy[i];
+    copy[i] = temp;
+
+  }
+
+  return copy;
+}
+
 /* ================================
    03. EVENT LISTENERS
    ================================ */
