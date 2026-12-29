@@ -122,6 +122,29 @@ function distributeParticipants(participants, teamCount) {
   return teams;
 }
 
+function createTeamCard(team, index) {
+
+  const card = document.createElement("section");
+  card.classList.add("team-card");
+
+  const title = document.createElement("h3");
+  title.classList.add("team-title");
+  title.textContent = `Team ${index + 1}`;
+
+  const list = document.createElement("ul");
+  list.classList.add("team-members");
+
+  for (const name of team) {
+    const listItem = document.createElement("li");
+    listItem.textContent = name;
+    list.append(listItem);
+  }
+
+  card.append(title, list);
+
+  return card;
+}
+
 /* ================================
    03. EVENT LISTENERS
    ================================ */
