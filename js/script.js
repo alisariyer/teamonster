@@ -145,6 +145,13 @@ function createTeamCard(team, index) {
   return card;
 }
 
+function renderTeams(teams) {
+
+  const cards = teams.map(createTeamCard);
+
+  teamResults.replaceChildren(...cards);
+}
+
 /* ================================
    03. EVENT LISTENERS
    ================================ */
