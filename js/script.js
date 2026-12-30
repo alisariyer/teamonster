@@ -96,13 +96,11 @@ function shuffleParticipants(participants) {
   const copy = [...participants];
 
   for (let i = copy.length - 1; i > 0; i--) {
-
     const j = getRandomIndex(i + 1);
 
     const temp = copy[j];
     copy[j] = copy[i];
     copy[i] = temp;
-
   }
 
   return copy;
@@ -123,7 +121,6 @@ function distributeParticipants(participants, teamCount) {
 }
 
 function createTeamCard(team, index) {
-
   const card = document.createElement("section");
   card.classList.add("team-card");
 
@@ -146,7 +143,6 @@ function createTeamCard(team, index) {
 }
 
 function renderTeams(teams) {
-
   const cards = teams.map(createTeamCard);
 
   teamResults.replaceChildren(...cards);
@@ -161,16 +157,22 @@ teamForm.addEventListener("submit", function (event) {
 
   const participants = getCurrentParticipants();
 
-  const teams = teamCount.valueAsNumber;
+  const count = teamCount.valueAsNumber;
 
-  const error = getValidationError(participants.length, teams);
+  const error = getValidationError(participants.length, count);
 
   if (error !== null) {
     showStatus(error, true);
     return;
   }
 
-  showStatus("Ready to create teams.");
+  const shuffled = shuffleParticipants(participants);
+
+  const teams = distributeParticipants(shuffled, count);
+
+  renderTeams(teams);
+
+  showStatus(`${teams.length} teams created.`);
 });
 
 participantNames.addEventListener("input", updateParticipantCount);
