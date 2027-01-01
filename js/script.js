@@ -23,7 +23,13 @@ const teamStatus = document.getElementById("team-status");
 const copyResults = document.getElementById("copy-results");
 
 /* ================================
-   02. FUNCTIONS
+   02. APPLICATION STATE
+   ================================ */
+
+let currentTeams = [];
+
+/* ================================
+   03. FUNCTIONS
    ================================ */
 
 function getParticipants(rawText) {
@@ -148,8 +154,29 @@ function renderTeams(teams) {
   teamResults.replaceChildren(...cards);
 }
 
+function showEmptyState() {
+  const message = document.createElement("p");
+
+  message.classList.add("empty-state");
+
+  message.textContent = "Your teams will appear here.";
+
+  teamResults.replaceChildren(message);
+}
+
+function setTeams(teams) {
+  currentTeams = teams;
+
+  if (currentTeams.length === 0) {
+    showEmptyState();
+    return;
+  }
+
+  renderTeams(currentTeams);
+}
+
 /* ================================
-   03. EVENT LISTENERS
+   04. EVENT LISTENERS
    ================================ */
 
 teamForm.addEventListener("submit", function (event) {
@@ -170,9 +197,9 @@ teamForm.addEventListener("submit", function (event) {
 
   const teams = distributeParticipants(shuffled, count);
 
-  renderTeams(teams);
+  setTeams(teams);
 
-  showStatus(`${teams.length} teams created.`);
+  showStatus(`${currentTeams.length} teams created.`);
 });
 
 participantNames.addEventListener("input", updateParticipantCount);
@@ -181,10 +208,14 @@ removeDuplicates.addEventListener("change", updateParticipantCount);
 
 teamForm.addEventListener("input", function () {
   showStatus();
+
+  if (currentTeams.length > 0) {
+    setTeams([]);
+  }
 });
 
 /* ================================
-   04. INITIALIZATION
+   05. INITIALIZATION
    ================================ */
 
 updateParticipantCount();
