@@ -4,6 +4,19 @@ All notable changes to Teamonster will be documented here.
 
 ## [Unreleased]
 
+## [0.4.0] - 2027-01-01
+
+### Added
+
+- Random team generation using a Fisher–Yates shuffle and round-robin distribution.
+- Responsive team cards with numbered headings and member lists.
+- JavaScript tests for balanced team sizes and participant preservation.
+
+### Changed
+
+- **Generate teams** now displays the teams and announces how many were created.
+- Editing the participant list, team count or duplicate setting clears the previous teams and status message.
+
 ## [0.3.0] - 2026-12-27
 
 ### Added
