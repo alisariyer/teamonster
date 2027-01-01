@@ -175,6 +175,12 @@ function setTeams(teams) {
   renderTeams(currentTeams);
 }
 
+function buildTeams(participants, count) {
+  const shuffled = shuffleParticipants(participants);
+
+  return distributeParticipants(shuffled, count);
+}
+
 /* ================================
    04. EVENT LISTENERS
    ================================ */
@@ -193,9 +199,7 @@ teamForm.addEventListener("submit", function (event) {
     return;
   }
 
-  const shuffled = shuffleParticipants(participants);
-
-  const teams = distributeParticipants(shuffled, count);
+  const teams = buildTeams(participants, count);
 
   setTeams(teams);
 
