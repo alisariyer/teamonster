@@ -167,7 +167,9 @@ function showEmptyState() {
 function setTeams(teams) {
   currentTeams = teams;
 
-  if (currentTeams.length === 0) {
+  shuffleAgain.disabled = currentTeams.length === 0;
+
+  if (shuffleAgain.disabled) {
     showEmptyState();
     return;
   }
@@ -179,6 +181,22 @@ function buildTeams(participants, count) {
   const shuffled = shuffleParticipants(participants);
 
   return distributeParticipants(shuffled, count);
+}
+
+function reshuffleTeams() {
+  if (currentTeams.length === 0) {
+    return;
+  }
+
+  const participants = currentTeams.flat();
+
+  const count = currentTeams.length;
+
+  const teams = buildTeams(participants, count);
+
+  setTeams(teams);
+
+  showStatus("Teams reshuffled.");
 }
 
 /* ================================
@@ -217,6 +235,8 @@ teamForm.addEventListener("input", function () {
     setTeams([]);
   }
 });
+
+shuffleAgain.addEventListener("click", reshuffleTeams);
 
 /* ================================
    05. INITIALIZATION
